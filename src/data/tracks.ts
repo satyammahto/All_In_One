@@ -1,0 +1,90 @@
+import { TrackDefinition, TrackId } from '../types/course';
+
+export const TRACKS: TrackDefinition[] = [
+  {
+    id: 'algorithms',
+    name: 'Algorithms',
+    shortName: 'Algorithms',
+    tagline: 'Count steps, bisect arrays, and watch complexity scale in real time.',
+    accentHex: '#D95D39',
+    accentSoftClass: 'bg-[#D95D39]/12 dark:bg-[#D95D39]/20',
+    accentTextClass: 'text-[#B84423] dark:text-[#F28C6E]',
+    accentBgClass: 'bg-[#D95D39] hover:bg-[#C24F2E]',
+    accentBorderClass: 'border-[#D95D39]/35',
+    gridVariant: 'iso',
+    sourceInspiration: 'Byte-Sized Algorithms',
+  },
+  {
+    id: 'system-design',
+    name: 'System Design',
+    shortName: 'Systems',
+    tagline: 'Follow requests hop by hop across load balancers, caches, and shards.',
+    accentHex: '#4A8550',
+    accentSoftClass: 'bg-[#4A8550]/12 dark:bg-[#4A8550]/20',
+    accentTextClass: 'text-[#34653A] dark:text-[#86C88C]',
+    accentBgClass: 'bg-[#4A8550] hover:bg-[#3C7042]',
+    accentBorderClass: 'border-[#4A8550]/35',
+    gridVariant: 'iso',
+    sourceInspiration: 'Designed to Scale',
+  },
+  {
+    id: 'networking',
+    name: 'Networking',
+    shortName: 'Protocols',
+    tagline: 'Trace packets across DNS, TCP handshakes, routers, and HTTP frames.',
+    accentHex: '#1445A8',
+    accentSoftClass: 'bg-[#1445A8]/10 dark:bg-[#3B82F6]/20',
+    accentTextClass: 'text-[#1445A8] dark:text-[#7FB0FF]',
+    accentBgClass: 'bg-[#1445A8] hover:bg-[#0F3687]',
+    accentBorderClass: 'border-[#1445A8]/35',
+    gridVariant: 'blueprint',
+    sourceInspiration: 'Protocol Explorer',
+  },
+  {
+    id: 'sql',
+    name: 'SQL & Databases',
+    shortName: 'SQL',
+    tagline: 'See how queries filter, sort, and join tables to power live screens.',
+    accentHex: '#C25E28',
+    accentSoftClass: 'bg-[#C25E28]/12 dark:bg-[#C25E28]/20',
+    accentTextClass: 'text-[#9F4718] dark:text-[#F09A68]',
+    accentBgClass: 'bg-[#C25E28] hover:bg-[#A64D1E]',
+    accentBorderClass: 'border-[#C25E28]/35',
+    gridVariant: 'ortho',
+    sourceInspiration: 'Well-Structured Queries',
+  },
+  {
+    id: 'cryptography',
+    name: 'Cryptography',
+    shortName: 'Crypto',
+    tagline: 'Inspect locks on the wire, public key math, and hash avalanches.',
+    accentHex: '#5B46A8',
+    accentSoftClass: 'bg-[#5B46A8]/12 dark:bg-[#7C69D1]/20',
+    accentTextClass: 'text-[#4A3691] dark:text-[#B5A5F7]',
+    accentBgClass: 'bg-[#5B46A8] hover:bg-[#49368E]',
+    accentBorderClass: 'border-[#5B46A8]/35',
+    gridVariant: 'iso',
+    sourceInspiration: 'Well-Kept Secrets',
+  },
+  {
+    id: 'electronics',
+    name: 'Electronics',
+    shortName: 'Circuits',
+    tagline: 'Flip switches, tune voltage and resistance, and watch electrons flow.',
+    accentHex: '#0F766E',
+    accentSoftClass: 'bg-[#0F766E]/12 dark:bg-[#14B8A6]/20',
+    accentTextClass: 'text-[#0C615A] dark:text-[#5EEAD4]',
+    accentBgClass: 'bg-[#0F766E] hover:bg-[#0B5D57]',
+    accentBorderClass: 'border-[#0F766E]/35',
+    gridVariant: 'ortho',
+    sourceInspiration: 'Electronics 101',
+  },
+];
+
+export const TRACK_MAP: Record<TrackId, TrackDefinition> = TRACKS.reduce(
+  (acc, track) => {
+    acc[track.id] = track;
+    return acc;
+  },
+  {} as Record<TrackId, TrackDefinition>
+);

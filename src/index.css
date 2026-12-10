@@ -1,0 +1,276 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code, pre, kbd {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Tactile engineering drafting grids matching the visual studio aesthetic */
+.bg-iso-grid {
+  background-image:
+    linear-gradient(30deg, rgba(29, 27, 24, 0.045) 1px, transparent 1px),
+    linear-gradient(150deg, rgba(29, 27, 24, 0.045) 1px, transparent 1px);
+  background-size: 36px 21px;
+}
+
+.dark .bg-iso-grid {
+  background-image:
+    linear-gradient(30deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 36px 21px;
+}
+
+.bg-ortho-grid {
+  background-image:
+    linear-gradient(to right, rgba(29, 27, 24, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 27, 24, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.dark .bg-ortho-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-blueprint-grid {
+  background-image:
+    linear-gradient(30deg, rgba(20, 69, 168, 0.065) 1px, transparent 1px),
+    linear-gradient(150deg, rgba(20, 69, 168, 0.065) 1px, transparent 1px);
+  background-size: 36px 21px;
+}
+
+.dark .bg-blueprint-grid {
+  background-image:
+    linear-gradient(30deg, rgba(96, 165, 250, 0.075) 1px, transparent 1px),
+    linear-gradient(150deg, rgba(96, 165, 250, 0.075) 1px, transparent 1px);
+  background-size: 36px 21px;
+}
+
+/* Smooth motion & choreography keyframes (compositor-accelerated) */
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes dashFlowReverse {
+  to {
+    stroke-dashoffset: 28;
+  }
+}
+
+@keyframes stepSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stageEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.985) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes cubePop {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.72);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes bulbBreathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.09);
+    opacity: 1;
+  }
+}
+
+@keyframes nodePulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes rowSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawLine {
+  0% {
+    stroke-dashoffset: 160;
+    opacity: 0.2;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes bitFlip {
+  0% {
+    transform: scale(0.65) rotateX(80deg);
+    opacity: 0.4;
+  }
+  65% {
+    transform: scale(1.1) rotateX(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes modalPop {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-dash-flow {
+  animation: dashFlow 1.05s linear infinite;
+}
+
+.animate-dash-flow-fast {
+  animation: dashFlow 0.5s linear infinite;
+}
+
+.animate-dash-flow-reverse {
+  animation: dashFlowReverse 1.05s linear infinite;
+}
+
+.animate-dash-paused,
+.motion-paused * {
+  animation-play-state: paused !important;
+}
+
+.animate-step-in {
+  animation: stepSlideIn 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-stage-in {
+  animation: stageEnter 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-cube-pop {
+  animation: cubePop 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 2.8s ease-in-out infinite;
+}
+
+.animate-bulb-breathe {
+  animation: bulbBreathe 2.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-node-pulse {
+  animation: nodePulse 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-row-in {
+  animation: rowSlideIn 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-bit-flip {
+  animation: bitFlip 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-pop {
+  animation: modalPop 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dash-flow,
+  .animate-dash-flow-fast,
+  .animate-dash-flow-reverse,
+  .animate-step-in,
+  .animate-stage-in,
+  .animate-cube-pop,
+  .animate-float-gentle,
+  .animate-bulb-breathe,
+  .animate-node-pulse,
+  .animate-row-in,
+  .animate-bit-flip,
+  .animate-modal-pop {
+    animation: none !important;
+  }
+}

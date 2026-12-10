@@ -1,0 +1,6 @@
+{
+  "name": "Atlas Lab",
+  "description": "All-in-one interactive visual learning studio for Algorithms, System Design, Networking, SQL, Cryptography, and Electronics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
